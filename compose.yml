@@ -1,0 +1,7 @@
+services:
+  drewfitzgerald:
+    image: drewfitzgerald:latest
+    container_name: drewfitzgerald
+    restart: always
+    ports:
+      - "80:80"
