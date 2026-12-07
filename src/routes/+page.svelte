@@ -30,7 +30,7 @@
     </div>
 
     <div class="mb-4 flex items-center justify-center">
-        <a class="rounded-lg bg-[rgba(118,194,248,0.2)] p-2 text-[1.15rem] font-medium text-[lightgrey] no-underline hover:text-[grey]" href="#hello">View more -></a>
+        <a class="rounded-lg bg-[rgba(118,194,248,0.2)] p-1.5 text-[1.15rem] font-medium text-[lightgrey] no-underline hover:text-[grey]" href="#hello">View more -></a>
     </div>
 </section>
 

@@ -23,6 +23,16 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<meta property="og:title" content="Drew Fitzgerald">
+	<meta property="og:description" content="Drew Fitzgerald, Programmer, Photographer, Tech enthusiast, Y12 Student at Wellington College">
+	<meta name="description" content="Drew Fitzgerald, Programmer, Photographer, Tech enthusiast, Y12 Student at Wellington College">
+	<meta property="og:url" content="https://drewfitzgerald.co.nz">
+	<meta name="twitter:title" content="Drew Fitzgerald">
+	<meta name="twitter:description" content="Drew Fitzgerald, Programmer, Photographer, Tech enthusiast, Y12 Student at Wellington College">
+	<meta name="twitter:card" content="summary">
+	<link rel="canonical" href="https://drewfitzgerald.co.nz ">
+
+	<title>Drew Fitzgerald</title>
 </svelte:head>
 
 <span id="top"></span>
