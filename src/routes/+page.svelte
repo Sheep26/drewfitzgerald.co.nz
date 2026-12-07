@@ -1,5 +1,11 @@
 <script lang="ts">
     import HomeButton from "#lib/components/HomeButton.svelte";
+    import Hobby from "#lib/components/Hobby.svelte";
+
+    const iWasBorn = new Date(2009, 6, 30);
+    const currentTime = new Date();
+
+    const age = currentTime.getFullYear() - iWasBorn.getFullYear() - (currentTime.getMonth() < iWasBorn.getMonth() || (currentTime.getMonth() === iWasBorn.getMonth() && currentTime.getDate() < iWasBorn.getDate()) ? 1 : 0);
 </script>
 
 <style>
@@ -18,7 +24,7 @@
 
 <HomeButton />
 
-<section class="flex flex-col justify-between h-svh">
+<section class="flex flex-col justify-between md:h-svh">
     <div class="mx-auto flex h-full w-[90%] items-center justify-between min-[1920px]:w-[80%] md:-mt-[5vh]">
         <div class="mt-[20vh] text-[58px] font-normal min-[1920px]:text-[74px]">
             <span class="font">Welcome!</span>
@@ -41,9 +47,17 @@
 </section>
 
 <section class="box-border flex flex-col justify-between h-svh pt-[16px] pl-[30px]">
-    <div class="flex flex-col">
-        <h2>Hey, I'm Drew Fitzgerald!</h2>
-        <span class="p">I'm a 17 year old programmer from New Zealand.</span>
+    <div class="flex flex-col text-center items-center w-full gap-4">
+        <h1 class="text-3xl font-bold">Hey, I'm Drew Fitzgerald!</h1>
+
+        <span class="flex flex-col gap-2">
+            <span class="font-bold md:max-w-[40vw] leading-loose">
+                I'm a {age} year old programmer from New Zealand interested in 
+                <Hobby>Programming</Hobby>, <Hobby>Photography</Hobby>, <Hobby>Engineering</Hobby>, <Hobby>Web development</Hobby> and <Hobby>Cybersecurity</Hobby>.
+            </span>
+
+            <span>I really like <Hobby>Low level programming</Hobby> and <Hobby>Cybersecurity</Hobby>.</span>
+        </span>
     </div>
 
     <div id="hello" class="flex justify-end w-full pr-[8px] pb-[8px] box-border">
