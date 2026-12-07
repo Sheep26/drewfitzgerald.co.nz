@@ -16,7 +16,6 @@ WORKDIR /app
 COPY --from=builder --chown=nodeuser:nodeuser /app/build build/
 COPY --from=builder --chown=nodeuser:nodeuser /app/node_modules node_modules/
 COPY package.json .
-COPY .env .env
 EXPOSE 8001
 ENV NODE_ENV=production
 CMD [ "node", "build" ]
