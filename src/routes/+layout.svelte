@@ -2,7 +2,7 @@
 	import './layout.css';
 	import { page } from '$app/state';
 
-	import favicon from '#lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.webp';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
