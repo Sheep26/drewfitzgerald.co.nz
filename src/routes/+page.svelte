@@ -34,7 +34,7 @@
 
 <HomeButton />
 
-<section class="flex flex-col justify-between md:h-svh">
+<section class="flex flex-col justify-between h-svh">
     <div class="mx-auto flex h-full w-[90%] items-center justify-between min-[1920px]:w-[80%] md:-mt-[5vh]">
         <div class="mt-[20vh] text-[58px] font-normal min-[1920px]:text-[74px]">
             <span class="font">Welcome!</span>
@@ -50,7 +50,7 @@
     </div>
 </section>
 
-<section id='hello' class="box-border flex flex-col justify-between h-svh pt-[16px]">
+<section id='hello' class="box-border flex flex-col justify-between min-h-svh pt-[16px]">
     <div class="flex flex-col text-center items-center w-full gap-4">
         <h1 class="text-3xl font-bold">Hey, I'm Drew Fitzgerald!</h1>
 
@@ -85,7 +85,7 @@
     </div>
 </section>
 
-<section id='photography' class="box-border flex flex-col h-svh pt-[16px] text-center gap-4">
+<section id='photography' class="box-border flex flex-col min-h-svh pt-[16px] text-center gap-4">
     <h2 class="font-bold text-4xl">My Photography</h2>
 
     <div class="px-8 md:grid">
@@ -94,6 +94,23 @@
                 <GridCard image={photo} />
             {/each}
         </Grid>
+    </div>
+</section>
+
+<section class='py-6 flex flex-row justify-center'>
+    <div class='grid grid-cols-3 md:grid-cols-5 gap-2'>
+        <a target="_blank" rel="noopener noreferrer" href="https://ingo.au"><img src="https://ingo.au/buttons/ingo.png" alt="Ingo Wolf" width="88" height="31"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://joshp.nz"><img src="https://joshp.nz/buttons/me.gif" alt="Josh's site" width="88" height="31"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://notoverkill.com"><img src="https://ingo.au/buttons/notoverkill.gif" alt="notoverkill" width="88" height="31"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.notahomelab.xyz/"><img src="/buttons/notahomelab.png" alt="Not a home lab" loading="lazy" decoding="async" width="88" height="31"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://hack.club"><img src="/buttons/hackclub.gif" alt="Hack Club" width="88" height="31"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com"><img src="/buttons/github.gif" alt="Github" width="88" height="31"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.vim.org"><img src="/buttons/vim.gif" alt="Vim" width="88" height="31"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://notbyai.fyi"><img src="/buttons/notbyai.png" alt="Not by ai" width="88" height="31"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.kernel.org"><img alt="Made on GNU/Linux" loading="lazy" width="88" height="31" decoding="async" data-nimg="1" class="w-22 h-7.75" style="color:transparent" src="/buttons/madeon_linux.gif"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://kernel.org/"><img src="/buttons/linux.gif" alt="Linux" /></a>
+        <img src="/buttons/madebyahuman.svg" alt="88x31 Human">
+        <img loading="lazy" height="31" width="88" fetchpriority="low" src="/buttons/firefoxnow.gif" alt="">
     </div>
 </section>
 
