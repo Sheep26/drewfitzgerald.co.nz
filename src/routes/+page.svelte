@@ -6,16 +6,19 @@
     import GridCard from "#lib/components/GridCard.svelte";
 
     import type { PageData } from './$types';
+    import { onMount } from "svelte";
     let { data }: { data: PageData } = $props();
 
     const iWasBorn = new Date(2009, 6, 30);
     const currentTime = new Date();
-
-    $effect(() => {
-        console.log(data.images);
-    });
-
     const age = currentTime.getFullYear() - iWasBorn.getFullYear() - (currentTime.getMonth() < iWasBorn.getMonth() || (currentTime.getMonth() === iWasBorn.getMonth() && currentTime.getDate() < iWasBorn.getDate()) ? 1 : 0);
+
+    onMount(() => {
+        let iframe = document.getElementById('hackclub-webring') as HTMLIFrameElement;
+
+        if (iframe?.dataset.src)
+            iframe.src = iframe.dataset.src;
+    });
 </script>
 
 <style>
@@ -117,5 +120,5 @@
 <div class="hidden md:block fixed bottom-1 right-10 flex flex-col gap-2 rounded-xl bg-[rgba(25,25,25,0.95)] p-4 pb-2">
     <span>Hackclub Webring!</span>
 
-    <iframe src="https://webring.hackclub.com/embed.html" width="150" height="50" frameborder="0" scrolling="no" title="Hackclub Webring"></iframe>
+    <iframe id="hackclub-webring" data-src="https://webring.hackclub.com/embed.html" width="150" height="50" frameborder="0" scrolling="no" title="Hackclub Webring" loading="lazy"></iframe>
 </div>
