@@ -19,4 +19,4 @@
     });
 </script>
 
-<a bind:this={home_button} style="background: rgba(248, 231, 118, 0.2);" class="rounded-md p-1.25 fixed top-[20px] right-[30px] opacity-0 transition-opacity duration-100 [&.shown]:opacity-100" href="#top"><img alt="Home button" src="/svg/home_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" /></a>
+<a bind:this={home_button} class="rounded-md p-1.25 bg-[rgba(118,194,248,0.2)] fixed top-[20px] right-[30px] opacity-0 transition-opacity duration-100 [&.shown]:opacity-100" href="#top"><img alt="Home button" src="/svg/home_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" /></a>

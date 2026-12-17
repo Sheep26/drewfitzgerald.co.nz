@@ -2,8 +2,18 @@
     import HomeButton from "#lib/components/HomeButton.svelte";
     import Hobby from "#lib/components/Hobby.svelte";
 
+    import Grid from "#lib/components/Grid.svelte";
+    import GridCard from "#lib/components/GridCard.svelte";
+
+    import type { PageData } from './$types';
+    let { data }: { data: PageData } = $props();
+
     const iWasBorn = new Date(2009, 6, 30);
     const currentTime = new Date();
+
+    $effect(() => {
+        console.log(data.images);
+    });
 
     const age = currentTime.getFullYear() - iWasBorn.getFullYear() - (currentTime.getMonth() < iWasBorn.getMonth() || (currentTime.getMonth() === iWasBorn.getMonth() && currentTime.getDate() < iWasBorn.getDate()) ? 1 : 0);
 </script>
@@ -36,35 +46,59 @@
     </div>
 
     <div class="mb-4 flex items-center justify-center">
-        <a class="rounded-lg bg-[rgba(118,194,248,0.2)] p-1.5 text-[1.15rem] font-medium text-[lightgrey] no-underline hover:text-[grey]" href="#hello">View more -></a>
-    </div>
-
-    <div class="absolute bottom-2 right-2 flex flex-col gap-2">
-        <span>Hackclub Webring!</span>
-
-        <iframe src="https://webring.hackclub.com/embed.html" width="150" height="50" frameborder="0" scrolling="no" title="Hackclub Webring"></iframe>
+        <a class="rounded-lg bg-[rgba(118,194,248,0.2)] hover:hover:bg-[rgba(118,194,248,0.35)] p-1.5 text-[1.15rem] font-medium text-[lightgrey] no-underline" href="#hello">View more -></a>
     </div>
 </section>
 
-<section class="box-border flex flex-col justify-between h-svh pt-[16px] pl-[30px]">
+<section id='hello' class="box-border flex flex-col justify-between h-svh pt-[16px]">
     <div class="flex flex-col text-center items-center w-full gap-4">
         <h1 class="text-3xl font-bold">Hey, I'm Drew Fitzgerald!</h1>
 
-        <span class="flex flex-col gap-2">
-            <span class="font-bold md:max-w-[40vw] leading-loose">
-                I'm a {age} year old programmer from New Zealand interested in 
-                <Hobby>Programming</Hobby>, <Hobby>Photography</Hobby>, <Hobby>Engineering</Hobby>, <Hobby>Web development</Hobby> and <Hobby>Cybersecurity</Hobby>.
+        <span class="flex flex-col items-center w-full gap-2 text-center">
+            <span class="font-bold md:max-w-[40vw] text-center leading-loose mb-[8vh]">
+                I'm a {age} year old programmer from New Zealand interested in <Hobby>Programming</Hobby>, <Hobby>Photography</Hobby>, <Hobby>Engineering</Hobby>, <Hobby>Web development</Hobby> and <Hobby>Cybersecurity</Hobby>.
             </span>
 
-            <span>I really like <Hobby>Low level programming</Hobby> and <Hobby>Cybersecurity</Hobby>.</span>
+            <div class="flex flex-col gap-4 mb-2">
+                <h2 class="font-bold text-4xl">My Coding Stats</h2>
+
+                <div class="flex flex-row flex-wrap gap-4 justify-center items-center">
+                    <img src="https://github-readme-stats.hackclub.dev/api/wakatime?username=33615&api_domain=hackatime.hackclub.com&theme=radical&custom_title=Hackatime+Stats&layout=compact&cache_seconds=0&langs_count=8" alt="My Hackatime stats" >
+                    <img src="https://github-stats-extended.vercel.app/api?username=Sheep26&theme=radical" alt="My Github stats" >
+                </div>
+            </div>
+
+            <div class="font-bold flex flex-col">
+                <h2 class="font-bold text-3xl">My links</h2>
+                <a href='mailto:contact@drewfitzgerald.co.nz' class="mb-2">Email: contact@drewfitzgerald.co.nz</a>
+
+                <div class="flex flex-col gap-1">
+                    <a class="rounded-lg bg-[rgba(118,194,248,0.2)] hover:hover:bg-[rgba(118,194,248,0.35)] p-1" target='_blank' rel='noopener noreferrer' href='https://github.com/Sheep26/'>Github</a>
+                    <a class="rounded-lg bg-[rgba(118,194,248,0.2)] hover:hover:bg-[rgba(118,194,248,0.35)] p-1" target='_blank' rel='noopener noreferrer' href='https://www.instagram.com/drew.fitzgerald_/'>Instagram</a>
+                </div>
+            </div>
         </span>
     </div>
 
-    <div id="hello" class="flex justify-end w-full pr-[8px] pb-[8px] box-border">
-        <div class="flex flex-col gap-2">
-            <span>Hackclub Webring!</span>
-
-            <iframe src="https://webring.hackclub.com/embed.html" width="150" height="50" frameborder="0" scrolling="no" title="Hackclub Webring"></iframe>
-        </div>
+    <div class="mb-4 flex items-center justify-center">
+        <a class="rounded-lg bg-[rgba(118,194,248,0.2)] hover:hover:bg-[rgba(118,194,248,0.35)] p-1.5 text-[1.15rem] font-medium text-[lightgrey] no-underline" href="#photography">My Photography -></a>
     </div>
 </section>
+
+<section id='photography' class="box-border flex flex-col h-svh pt-[16px] text-center gap-4">
+    <h2 class="font-bold text-4xl">My Photography</h2>
+
+    <div class="px-8 md:grid">
+        <Grid grid='min-[1000px]:grid-cols-3 min-[1920px]:grid-cols-5'>
+            {#each data.images as photo}
+                <GridCard image={photo} />
+            {/each}
+        </Grid>
+    </div>
+</section>
+
+<div class="hidden md:block fixed bottom-1 right-10 flex flex-col gap-2 rounded-xl bg-[rgba(25,25,25,0.95)] p-4 pb-2">
+    <span>Hackclub Webring!</span>
+
+    <iframe src="https://webring.hackclub.com/embed.html" width="150" height="50" frameborder="0" scrolling="no" title="Hackclub Webring"></iframe>
+</div>
