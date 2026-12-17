@@ -103,7 +103,7 @@
         <a target="_blank" rel="noopener noreferrer" href="https://joshp.nz"><img src="/badges/joshp.gif" alt="Josh's site" width="88" height="31"></a>
         <a target="_blank" rel="noopener noreferrer" href="https://notoverkill.com"><img src="/badges/notoverkill.gif" alt="notoverkill" width="88" height="31"></a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.notahomelab.xyz/"><img src="/badges/notahomelab.png" alt="Not a home lab" loading="lazy" decoding="async" width="88" height="31"></a>
-        <a target="_blank" rel="noopener noreferrer" href="https://hack.club"><img src="/badges/hackclub.gif" alt="Hack Club" width="88" height="31"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://hackclub.com"><img src="/badges/hackclub.gif" alt="Hack Club" width="88" height="31"></a>
         <a target="_blank" rel="noopener noreferrer" href="https://github.com"><img src="/badges/github.gif" alt="Github" width="88" height="31"></a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.vim.org"><img src="/badges/vim.gif" alt="Vim" width="88" height="31"></a>
         <a target="_blank" rel="noopener noreferrer" href="https://notbyai.fyi"><img src="/badges/notbyai.png" alt="Not by ai" width="88" height="31"></a>
