@@ -55,8 +55,8 @@
         <h1 class="text-3xl font-bold">Hey, I'm Drew Fitzgerald!</h1>
 
         <span class="flex flex-col items-center w-full gap-2 text-center">
-            <span class="font-bold md:max-w-[40vw] text-center leading-loose mb-[8vh]">
-                I'm a {age} year old programmer from New Zealand interested in <Hobby>Programming</Hobby>, <Hobby>Photography</Hobby>, <Hobby>Engineering</Hobby>, <Hobby>Web development</Hobby> and <Hobby>Cybersecurity</Hobby>.
+            <span class="font-bold md:max-w-[40vw] text-center leading-8 mb-[8vh]">
+                I'm a {age} year old programmer from New Zealand interested in <Hobby>Programming</Hobby>, <Hobby>Photography</Hobby>, <Hobby>Engineering</Hobby>, <Hobby>Web development</Hobby>, <Hobby>Cybersecurity</Hobby>, <Hobby>Singing</Hobby> and <Hobby>Guitar</Hobby>.
             </span>
 
             <div class="flex flex-col gap-4 mb-2">
