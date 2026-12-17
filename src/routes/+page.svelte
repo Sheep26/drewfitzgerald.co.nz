@@ -38,12 +38,12 @@
 <HomeButton />
 
 <section class="flex flex-col justify-between h-svh">
-    <div class="mx-auto flex h-full w-[90%] items-center justify-between min-[1920px]:w-[80%] md:-mt-[5vh]">
-        <div class="mt-[20vh] text-[58px] font-normal min-[1920px]:text-[74px]">
+    <div class="mx-auto flex flex-col md:flex-row h-full w-[90%] items-center justify-center md:justify-between min-[1920px]:w-[80%] md:-mt-[5vh]">
+        <div class="md:mt-[20vh] text-[58px] font-normal min-[1920px]:text-[74px]">
             <span class="font">Welcome!</span>
         </div>
 
-        <div class="hero w-full bg-clip-text text-center text-[8rem]">
+        <div class="hero w-full bg-clip-text text-center text-[4rem] md:text-[8rem]">
             <span class="hero">Hello World!</span>
         </div>
     </div>
