@@ -63,8 +63,8 @@
                 <h2 class="font-bold text-4xl">My Coding Stats</h2>
 
                 <div class="flex flex-row flex-wrap gap-4 justify-center items-center">
-                    <img src="https://github-readme-stats.hackclub.dev/api/wakatime?username=33615&api_domain=hackatime.hackclub.com&theme=radical&custom_title=Hackatime+Stats&layout=compact&cache_seconds=0&langs_count=8" alt="My Hackatime stats" >
-                    <img src="https://github-stats-extended.vercel.app/api?username=Sheep26&theme=radical" alt="My Github stats" >
+                    <img src="https://github-readme-stats.hackclub.dev/api/wakatime?username=33615&api_domain=hackatime.hackclub.com&theme=radical&custom_title=Hackatime+Stats&layout=compact&cache_seconds=0&langs_count=8" alt="My Hackatime stats"  loading="lazy" decoding="async" />
+                    <img src="https://github-stats-extended.vercel.app/api?username=Sheep26&theme=radical" alt="My Github stats" loading="lazy" decoding="async" />
                 </div>
             </div>
 
