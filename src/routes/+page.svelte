@@ -93,9 +93,15 @@
 
     <div class="px-8 md:grid">
         <Grid grid='min-[1000px]:grid-cols-3 min-[1920px]:grid-cols-5'>
-            {#each data.images as photo}
-                <GridCard image={photo} />
-            {/each}
+            {#await data.images}
+                <span>Loading images</span>
+            {:then images}
+                {#each images as photo}
+                    <GridCard image={photo} />
+                {/each}
+            {:catch error}
+                <span>Error loading images</span>
+            {/await}
         </Grid>
     </div>
 </section>
