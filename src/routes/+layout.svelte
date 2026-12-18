@@ -21,6 +21,7 @@
 
 	:global(html) {
         scroll-behavior: smooth;
+		overflow-x: clip;
     }
 </style>
 

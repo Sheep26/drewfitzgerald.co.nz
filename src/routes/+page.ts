@@ -19,5 +19,5 @@ export const load: PageLoad = async ({ fetch }) => {
     ];
 
     const count = browser ? Math.max(1, Math.ceil(window.innerWidth / 1920)) : 1;
-    return { images, banner: Array.from({ length: count }, () => banner).flat() };
+    return { images, banner: Array.from({ length: count * 2 }, () => banner).flat() };
 };

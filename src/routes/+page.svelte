@@ -13,11 +13,45 @@
     const currentTime = new Date();
     const age = currentTime.getFullYear() - iWasBorn.getFullYear() - (currentTime.getMonth() < iWasBorn.getMonth() || (currentTime.getMonth() === iWasBorn.getMonth() && currentTime.getDate() < iWasBorn.getDate()) ? 1 : 0);
 
+    let row: HTMLUListElement;
+	let animationFrame: any;
+	let lastFrame = 0;
+	let offset = 0;
+
+	const carousel_speed = 42;
+
+    function animate(timestamp: number) {
+		if (!row) {
+			animationFrame = requestAnimationFrame(animate);
+
+			return;
+		}
+
+		if (lastFrame) {
+			const delta = Math.min(timestamp - lastFrame, 50);
+			const width = row.scrollWidth / 2;
+
+			offset += carousel_speed * delta / 1000;
+
+			if (offset >= width)
+				offset -= width;
+
+			row.style.transform = `translate3d(${-offset}px, 0, 0)`;
+		}
+
+		lastFrame = timestamp;
+		animationFrame = requestAnimationFrame(animate);
+	}
+
     onMount(() => {
+        lastFrame = 0;
         let iframe = document.getElementById('hackclub-webring') as HTMLIFrameElement;
 
         if (iframe?.dataset.src)
             iframe.src = iframe.dataset.src;
+
+		animationFrame = requestAnimationFrame(animate);
+		return () => cancelAnimationFrame(animationFrame);
     });
 </script>
 
@@ -33,6 +67,15 @@
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
+
+    .carousel-row::-webkit-scrollbar {
+		display: none;
+	}
+
+	.carousel-row {
+		will-change: transform;
+		transform: translate3d(0, 0, 0);
+	}
 </style>
 
 <HomeButton />
@@ -48,10 +91,14 @@
         </div>
     </div>
 
-    <div class="absolute top-[8vh] rotate-350 w-full flex flex-row gap-8 overflow-hidden">
-        {#each data.banner as image}
-            <img style="width: auto; height: 96px;" src={image} alt={image}>
-        {/each}
+    <div class="absolute top-[8vh] rotate-350 w-full flex flex-col">
+        <ul bind:this={row} class="carousel-row flex flex-row gap-8 list-none w-max">
+            {#each data.banner as image}
+                <li class="shrink-0 flex-none snap-start">
+                    <img style="width: auto; height: 96px;" src={image} alt={image}>
+                </li>
+            {/each}
+        </ul>
     </div>
 
     <div class="mb-4 flex items-center justify-center">
