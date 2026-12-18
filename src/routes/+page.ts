@@ -1,5 +1,6 @@
 import type { PageLoad } from './$types';
 import { CDN_URL } from '$app/env/public';
+import { browser } from '$app/env';
 
 export const load: PageLoad = async ({ fetch }) => {
     const images = fetch(`${CDN_URL}/photography?ls`).then((res: any) => res.json()).then((json: any) => json.files.filter((image: any) => image.ext === 'jpg').map((image: any) => `${CDN_URL}/photography/${image.href}`));
@@ -15,7 +16,8 @@ export const load: PageLoad = async ({ fetch }) => {
         "/banner/imahackclubber.png",
         "/banner/hackclubinside.png",
         "/banner/hacktothefuture.png"
-    ]
+    ];
 
-    return { images, banner: banner };
+    const count = browser ? Math.max(1, Math.ceil(window.innerWidth / 1920)) : 1;
+    return { images, banner: Array.from({ length: count }, () => banner).flat() };
 };
