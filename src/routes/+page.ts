@@ -13,7 +13,8 @@ export const load: PageLoad = async ({ fetch }) => {
         "/banner/orphscared.png",
         "/banner/osnug_out.png",
         "/banner/imahackclubber.png",
-        "/banner/hackclubinside.png"
+        "/banner/hackclubinside.png",
+        "/banner/hacktothefuture.png"
     ]
 
     return { images, banner: banner };

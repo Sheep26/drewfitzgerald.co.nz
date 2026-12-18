@@ -48,7 +48,7 @@
         </div>
     </div>
 
-    <div class="absolute top-[8vh] rotate-350 w-full flex flex-row gap-8">
+    <div class="absolute top-[8vh] rotate-350 w-full flex flex-row gap-8 overflow-hidden">
         {#each data.banner as image}
             <img style="width: auto; height: 96px;" src={image} alt={image}>
         {/each}
