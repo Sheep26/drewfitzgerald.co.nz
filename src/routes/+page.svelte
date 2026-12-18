@@ -48,6 +48,12 @@
         </div>
     </div>
 
+    <div class="absolute top-[8vh] rotate-350 w-full flex flex-row gap-8">
+        {#each data.banner as image}
+            <img style="width: auto; height: 96px;" src={image} alt={image}>
+        {/each}
+    </div>
+
     <div class="mb-4 flex items-center justify-center">
         <a class="rounded-lg bg-[rgba(118,194,248,0.2)] hover:hover:bg-[rgba(118,194,248,0.35)] p-1.5 text-[1.15rem] font-medium text-[lightgrey] no-underline" href="#hello">View more -></a>
     </div>
